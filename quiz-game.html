@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Quiz</title>
+  </head>
+  <body>
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <p id="result"></p>
+
+    <script>
+      const quiz = [
+        { question: "2 + 2 = ?", options: ["3", "4", "5"], correct: 1 },
+        {
+          question: "Capital of Spain?",
+          options: ["Madrid", "Paris", "Rome"],
+          correct: 0,
+        },
+        {
+          question: "JS = ?",
+          options: ["Java", "JavaScript", "Json"],
+          correct: 1,
+        },
+      ];
+
+      let current = 0;
+      let score = 0;
+
+      function loadQuestion() {
+        let q = quiz[current];
+        document.getElementById("question").textContent = q.question;
+        let answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+          let btn = document.createElement("button");
+          btn.textContent = option;
+          btn.onclick = () => checkAnswer(index);
+          answersDiv.appendChild(btn);
+        });
+      }
+
+      function checkAnswer(index) {
+        if (index === quiz[current].correct) {
+          score++;
+          document.getElementById("result").textContent = "Correct!";
+        } else {
+          document.getElementById("result").textContent = "Wrong!";
+        }
+
+        current++;
+
+        if (current < quiz.length) {
+          setTimeout(loadQuestion, 1000);
+        } else {
+          document.getElementById("question").textContent =
+            "Final Score: " + score + "/" + quiz.length;
+          document.getElementById("answers").innerHTML = "";
+        }
+      }
+
+      loadQuestion();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Form Validation</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f4f4f4;
+      }
+
+      form {
+        background: white;
+        padding: 20px;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+      }
+
+      .error {
+        color: red;
+        font-size: 12px;
+      }
+
+      .strength {
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <form id="registerForm">
+      <h3>Register</h3>
+
+      <label>Name</label>
+      <input type="text" id="name" />
+      <div class="error" id="nameError"></div>
+
+      <label>Email</label>
+      <input type="text" id="email" />
+      <div class="error" id="emailError"></div>
+
+      <label>Password</label>
+      <input type="password" id="password" />
+      <div class="strength" id="strength"></div>
+      <div class="error" id="passwordError"></div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <script>
+      let form = document.getElementById("registerForm");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // prevent reload
+
+        // Get values
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value.trim();
+
+        // Reset errors
+        document.getElementById("nameError").textContent = "";
+        document.getElementById("emailError").textContent = "";
+        document.getElementById("passwordError").textContent = "";
+
+        let isValid = true;
+
+        // Name validation
+        if (name === "") {
+          document.getElementById("nameError").textContent = "Name is required";
+          isValid = false;
+        }
+
+        // Email validation
+        if (email === "") {
+          document.getElementById("emailError").textContent =
+            "Email is required";
+          isValid = false;
+        } else if (!email.includes("@") || !email.includes(".")) {
+          document.getElementById("emailError").textContent =
+            "Invalid email format";
+          isValid = false;
+        }
+
+        // Password validation
+        if (password.length < 6) {
+          document.getElementById("passwordError").textContent =
+            "Password must be at least 6 characters";
+          isValid = false;
+        }
+
+        if (isValid) {
+          alert("Registration Successful ✅");
+        }
+      });
+
+      // Password strength indicator
+      document
+        .getElementById("password")
+        .addEventListener("input", function () {
+          let password = this.value;
+          let strengthText = document.getElementById("strength");
+
+          if (password.length < 6) {
+            strengthText.textContent = "Weak";
+            strengthText.style.color = "red";
+          } else if (password.length < 10) {
+            strengthText.textContent = "Medium";
+            strengthText.style.color = "orange";
+          } else {
+            strengthText.textContent = "Strong";
+            strengthText.style.color = "green";
+          }
+        });
+    </script>
+  </body>
+</html>
