@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+  <head>
+    <title>BMI Calculator</title>
+    <style>
+      /* General body styling */
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f7f8; /* soft pastel background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      /* Container for the calculator */
+      .calculator {
+        background-color: #ffffff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 300px;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      /* Input fields styling */
+      input[type="number"] {
+        width: 100%;
+        padding: 10px 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+
+      input[type="number"]:focus {
+        border-color: #00bfa5;
+        outline: none;
+        box-shadow: 0 0 5px rgba(0, 191, 165, 0.3);
+      }
+
+      /* Button styling */
+      button {
+        padding: 10px 20px;
+        background-color: #00bfa5;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #009e8f;
+      }
+
+      /* Result text */
+      #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      /* Result color depending on BMI */
+      .underweight {
+        color: #ff9800;
+      } /* orange */
+      .normal {
+        color: #4caf50;
+      } /* green */
+      .overweight {
+        color: #ff9800;
+      } /* orange */
+      .obese {
+        color: #f44336;
+      } /* red */
+    </style>
+  </head>
+
+  <body>
+    <div class="calculator">
+      <h2>BMI Calculator</h2>
+
+      <input type="number" id="height" placeholder="Height (cm)" />
+      <input type="number" id="weight" placeholder="Weight (kg)" />
+
+      <button onclick="calculateBMI()">Calculate</button>
+
+      <p id="result"></p>
+    </div>
+
+    <script>
+      function calculateBMI() {
+        var height = document.getElementById("height").value;
+        var weight = document.getElementById("weight").value;
+
+        if (height === "" || weight === "") {
+          document.getElementById("result").innerHTML =
+            "Please enter height and weight";
+          document.getElementById("result").className = "";
+          return;
+        }
+
+        // convert cm to meter
+        height = height / 100;
+
+        var bmi = weight / (height * height);
+        bmi = bmi.toFixed(1);
+
+        var message = "";
+        var resultClass = "";
+
+        if (bmi < 18.5) {
+          message = "Underweight";
+          resultClass = "underweight";
+        } else if (bmi >= 18.5 && bmi < 25) {
+          message = "Normal";
+          resultClass = "normal";
+        } else if (bmi >= 25 && bmi < 30) {
+          message = "Overweight";
+          resultClass = "overweight";
+        } else {
+          message = "Obese";
+          resultClass = "obese";
+        }
+
+        document.getElementById("result").innerHTML =
+          "Your BMI is " + bmi + " (" + message + ")";
+      }
+    </script>
+  </body>
+</html>

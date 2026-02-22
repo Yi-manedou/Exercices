@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Simple Story Game</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #c9e4ff, #e0f7fa);
+        padding-top: 80px;
+      }
+
+      h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 30px;
+      }
+
+      button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #4caf50;
+        color: white;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background-color: #45a049;
+        transform: scale(1.05);
+      }
+
+      #path {
+        margin-top: 30px;
+        font-weight: bold;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2 id="story">You are in a forest. Go left or right?</h2>
+
+    <button onclick="choose('left')">Left</button>
+    <button onclick="choose('right')">Right</button>
+
+    <p id="path">Path:</p>
+
+    <script>
+      let path = [];
+
+      function choose(direction) {
+        path.push(direction);
+
+        if (direction === "left") {
+          document.getElementById("story").innerText =
+            "You meet a wolf. Talk or run?";
+
+          document.querySelectorAll("button")[0].innerText = "Talk";
+          document.querySelectorAll("button")[1].innerText = "Run";
+
+          document.querySelectorAll("button")[0].onclick = function () {
+            endGame("You win! The wolf helps you.");
+          };
+
+          document.querySelectorAll("button")[1].onclick = function () {
+            endGame("Game Over! You fell.");
+          };
+        } else if (direction === "right") {
+          endGame("You find treasure! You are rich!");
+        }
+
+        document.getElementById("path").innerText = "Path: " + path.join(" → ");
+      }
+
+      function endGame(message) {
+        document.getElementById("story").innerText = message;
+
+        document.querySelectorAll("button").forEach((btn) => {
+          btn.style.display = "none";
+        });
+
+        let restart = document.createElement("button");
+        restart.innerText = "Restart";
+
+        restart.onclick = function () {
+          location.reload();
+        };
+
+        document.body.appendChild(restart);
+      }
+    </script>
+  </body>
+</html>
